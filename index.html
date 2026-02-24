@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mountain High Outfitters</title>
+<style>
+  :root {
+    --green: #2D5016; --green-light: #3d6b1f; --brown: #8B6914;
+    --cream: #F5F0E8; --cream-dark: #EDE7D9; --white: #fff;
+    --text: #1a1a1a; --text-muted: #666; --shadow: 0 8px 32px rgba(0,0,0,.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  header { background: var(--green); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,.3); }
+  .logo { display: flex; align-items: center; gap: .75rem; color: var(--cream); text-decoration: none; }
+  .logo-icon { font-size: 2rem; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text span:first-child { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; }
+  .logo-text span:last-child { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+  nav { display: flex; gap: 1.5rem; align-items: center; }
+  nav a { color: var(--cream); text-decoration: none; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; transition: opacity .2s; }
+  nav a:hover { opacity: 1; }
+  .nav-cta { background: var(--brown); color: var(--cream) !important; padding: .45rem 1.1rem; border-radius: 4px; opacity: 1 !important; font-weight: 600; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--green) 0%, #1a3009 60%, #0d1f04 100%); color: var(--cream); text-align: center; padding: 5rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 1rem; position: relative; }
+  .hero p { font-size: 1.15rem; opacity: .8; max-width: 540px; margin: 0 auto 2rem; position: relative; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; position: relative; }
+  .badge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); padding: .4rem 1rem; border-radius: 20px; font-size: .8rem; letter-spacing: .05em; }
+
+  /* FEATURED BRANDS */
+  .brands-bar { background: var(--cream-dark); border-bottom: 1px solid #ddd5c4; padding: 1rem 2rem; display: flex; align-items: center; gap: 2rem; overflow-x: auto; white-space: nowrap; }
+  .brands-bar span { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; }
+  .brand-name { font-family: 'Georgia', serif; font-size: .85rem; font-weight: 700; color: var(--green); opacity: .7; flex-shrink: 0; transition: opacity .2s; }
+  .brand-name:hover { opacity: 1; }
+
+  /* SHOP GRID */
+  .section { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-title { font-size: 1.6rem; color: var(--green); margin-bottom: .5rem; }
+  .section-sub { color: var(--text-muted); margin-bottom: 2rem; font-size: .95rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .product-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+  .product-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .product-img.green { background: linear-gradient(135deg, #e8f0e0, #d0e2bc); }
+  .product-img.brown { background: linear-gradient(135deg, #f0e8d8, #e0c9a0); }
+  .product-img.blue { background: linear-gradient(135deg, #e0eaf8, #b8d0f0); }
+  .product-info { padding: 1rem; }
+  .product-brand { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brown); margin-bottom: .3rem; }
+  .product-name { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+  .product-price { color: var(--green); font-weight: 700; font-size: 1.05rem; }
+  .product-tag { display: inline-block; background: var(--cream-dark); color: var(--text-muted); font-size: .7rem; padding: .2rem .6rem; border-radius: 10px; margin-top: .4rem; }
+
+  /* CHAT WIDGET */
+  #chat-toggle { position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 1000; background: var(--green); color: var(--cream); border: none; border-radius: 50px; padding: .85rem 1.4rem; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 24px rgba(45,80,22,.45); transition: all .25s; display: flex; align-items: center; gap: .5rem; font-family: inherit; }
+  #chat-toggle:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(45,80,22,.5); }
+  #chat-toggle .pulse { width: 10px; height: 10px; background: #5ddd6e; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(93,221,110,.5)} 50%{box-shadow:0 0 0 6px rgba(93,221,110,0)} }
+
+  #chat-window { position: fixed; bottom: 5.5rem; right: 1.75rem; z-index: 999; width: 380px; max-width: calc(100vw - 2rem); background: var(--white); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.2), 0 4px 16px rgba(0,0,0,.1); display: none; flex-direction: column; height: 560px; overflow: hidden; border: 1px solid rgba(0,0,0,.06); }
+  #chat-window.open { display: flex; animation: slideUp .3s ease; }
+  @keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .chat-header { background: linear-gradient(135deg, var(--green), var(--green-light)); color: var(--cream); padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+  .chat-avatar { width: 42px; height: 42px; background: rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .chat-header-info { flex: 1; }
+  .chat-header-info strong { display: block; font-size: 1rem; }
+  .chat-header-info small { opacity: .75; font-size: .75rem; }
+  .chat-close { background: none; border: none; color: var(--cream); font-size: 1.3rem; cursor: pointer; opacity: .75; transition: opacity .2s; padding: .25rem; line-height: 1; }
+  .chat-close:hover { opacity: 1; }
+
+  .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; scroll-behavior: smooth; }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+  .msg { max-width: 85%; padding: .7rem 1rem; border-radius: 16px; font-size: .88rem; line-height: 1.5; }
+  .msg.bot { background: var(--cream); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .msg.user { background: var(--green); color: var(--cream); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .msg strong { display: block; margin-bottom: .2rem; font-size: .8rem; opacity: .6; }
+  .msg ul { padding-left: 1.2rem; margin-top: .4rem; }
+  .msg ul li { margin-bottom: .2rem; }
+  .msg .rec-brand { font-weight: 700; color: var(--green); }
+  .msg .rec-brand.user-msg { color: #a0e0aa; }
+
+  .quick-replies { padding: .6rem 1rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .qr-btn { background: var(--cream); border: 1.5px solid var(--green); color: var(--green); padding: .4rem .85rem; border-radius: 20px; font-size: .78rem; cursor: pointer; transition: all .2s; font-family: inherit; font-weight: 600; }
+  .qr-btn:hover { background: var(--green); color: var(--cream); }
+
+  .chat-input-row { padding: .85rem; display: flex; gap: .6rem; border-top: 1px solid #eee; flex-shrink: 0; }
+  .chat-input-row input { flex: 1; border: 1.5px solid #ddd; border-radius: 24px; padding: .55rem 1rem; font-size: .88rem; outline: none; transition: border-color .2s; font-family: inherit; }
+  .chat-input-row input:focus { border-color: var(--green); }
+  .chat-input-row button { background: var(--green); color: var(--cream); border: none; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1rem; transition: background .2s; flex-shrink: 0; }
+  .chat-input-row button:hover { background: var(--green-light); }
+
+  .email-capture { background: var(--cream-dark); border-radius: 12px; padding: .8rem; margin-top: .3rem; font-size: .83rem; }
+  .email-capture p { margin-bottom: .6rem; color: var(--text-muted); }
+  .email-capture form { display: flex; gap: .5rem; }
+  .email-capture input { flex: 1; border: 1.5px solid #ccc; border-radius: 8px; padding: .4rem .7rem; font-size: .82rem; outline: none; font-family: inherit; }
+  .email-capture input:focus { border-color: var(--brown); }
+  .email-capture button { background: var(--brown); color: var(--white); border: none; border-radius: 8px; padding: .4rem .9rem; cursor: pointer; font-size: .82rem; font-family: inherit; font-weight: 700; transition: background .2s; }
+  .email-capture button:hover { background: #a07820; }
+
+  .typing { display: flex; gap: 4px; align-items: center; padding: .7rem 1rem; }
+  .typing span { width: 7px; height: 7px; background: #aaa; border-radius: 50%; animation: bounce .9s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
+
+  /* FOOTER */
+  footer { background: var(--green); color: var(--cream); text-align: center; padding: 2rem; margin-top: 3rem; }
+  footer p { opacity: .65; font-size: .85rem; margin-top: .5rem; }
+
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .section { padding: 2rem 1rem; }
+    #chat-window { right: .75rem; bottom: 5rem; width: calc(100vw - 1.5rem); }
+    #chat-toggle { right: .75rem; bottom: .75rem; padding: .75rem 1.1rem; font-size: .9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <span class="logo-icon">⛰️</span>
+    <div class="logo-text">
+      <span>Mountain High Outfitters</span>
+      <span>23 Shops · 160+ Brands</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#">Hiking</a>
+    <a href="#">Camping</a>
+    <a href="#">Water Sports</a>
+    <a href="#">Apparel</a>
+    <a href="#">Sale</a>
+    <a href="#" class="nav-cta">Find a Shop</a>
+  </nav>
+</header>
+
+<div class="brands-bar">
+  <span>Featured Brands</span>
+  <span class="brand-name">Patagonia</span>
+  <span class="brand-name">The North Face</span>
+  <span class="brand-name">Osprey</span>
+  <span class="brand-name">Merrell</span>
+  <span class="brand-name">YETI</span>
+  <span class="brand-name">Arc'teryx</span>
+  <span class="brand-name">Black Diamond</span>
+  <span class="brand-name">Costa</span>
+  <span class="brand-name">Chubbies</span>
+  <span class="brand-name">Salomon</span>
+  <span class="brand-name">Columbia</span>
+  <span class="brand-name">REI Co-op</span>
+  <span class="brand-name">Darn Tough</span>
+  <span class="brand-name">Hydro Flask</span>
+</div>
+
+<div class="hero">
+  <h1>Your Next Adventure Starts Here</h1>
+  <p>Expert gear, 160+ trusted brands, and a Trail Guide ready to help you find exactly what you need.</p>
+  <div class="hero-badges">
+    <span class="badge">🏔️ 23 Locations</span>
+    <span class="badge">🚚 Free Shipping $75+</span>
+    <span class="badge">↩️ Easy Returns</span>
+    <span class="badge">⭐ Expert Staff</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title">Staff Picks This Season</h2>
+  <p class="section-sub">Curated by our Guests' favorites and outdoor experts.</p>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img green">🎒</div>
+      <div class="product-info">
+        <div class="product-brand">Osprey</div>
+        <div class="product-name">Atmos AG 65L Pack</div>
+        <div class="product-price">$320</div>
+        <span class="product-tag">Best Seller</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img brown">🥾</div>
+      <div class="product-info">
+        <div class="product-brand">Merrell</div>
+        <div class="product-name">Moab 3 Mid Waterproof</div>
+        <div class="product-price">$165</div>
+        <span class="product-tag">Top Rated</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img green">🧥</div>
+      <div class="product-info">
+        <div class="product-brand">Patagonia</div>
+        <div class="product-name">Down Sweater Hoody</div>
+        <div class="product-price">$279</div>
+        <span class="product-tag">New Colors</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img blue">🕶️</div>
+      <div class="product-info">
+        <div class="product-brand">Costa</div>
+        <div class="product-name">Slack Tide Polarized</div>
+        <div class="product-price">$199</div>
+        <span class="product-tag">Water Sport</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT TOGGLE -->
+<button id="chat-toggle" onclick="toggleChat()">
+  <div class="pulse"></div>
+  Trail Guide 🏔️
+</button>
+
+<!-- CHAT WINDOW -->
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🏔️</div>
+    <div class="chat-header-info">
+      <strong>Trail Guide</strong>
+      <small>MHO AI · Always on the trail</small>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="quick-replies" id="quick-replies"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Ask about gear, sizing, brands…" onkeydown="handleKey(event)">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<footer>
+  <strong>Mountain High Outfitters</strong>
+  <p>23 Shops across the Southeast · Mon–Sat 9am–8pm · Sun 11am–6pm</p>
+  <p style="margin-top:.75rem; opacity:.4; font-size:.75rem;">Demo powered by MHO Trail Guide AI</p>
+</footer>
+
+<script>
+const RESPONSES = {
+  hiking: {
+    text: `Great choice — hiking is where it all begins! Here are my top picks for Guests ready to hit the trail:
+<ul>
+<li><span class="rec-brand">Patagonia</span> — Sustainable, bomber construction. Our #1 for layering systems.</li>
+<li><span class="rec-brand">Merrell</span> — The Moab 3 is the most trusted trail boot we carry. Waterproof & comfy out of the box.</li>
+<li><span class="rec-brand">Osprey</span> — Atmos AG packs fit like a dream. Anti-gravity suspension = happy backs on long miles.</li>
+</ul>
+What kind of hiking are you planning? Day hikes, overnights, or multi-day thru-hikes?`,
+    followups: ['Size help', 'Shipping', 'Email my picks'],
+    offerEmail: true
+  },
+  size: {
+    text: `Sizing across brands can be tricky — I've got you covered! Here's how our top brands compare for most Guests:
+
+<ul>
+<li><span class="rec-brand">Patagonia M</span> = <span class="rec-brand">The North Face M</span> = <span class="rec-brand">Columbia M</span> — these run true.</li>
+<li><span class="rec-brand">Arc'teryx</span> runs slightly slim — consider sizing up if you layer underneath.</li>
+<li><span class="rec-brand">Merrell shoes</span> run true to US sizing. Wide-footers should try the Moab 3 Wide.</li>
+<li><span class="rec-brand">Osprey packs</span> — torso length matters more than pack size. Our Shop staff can measure you in 2 minutes!</li>
+</ul>
+Want me to help you find the right fit for a specific product?`,
+    followups: ['Hiking gear', 'Find a Shop', 'Shipping'],
+    offerEmail: false
+  },
+  hours: {
+    text: `Here's when you can find us! 🗓️
+
+<ul>
+<li><strong>Mon – Sat:</strong> 9am – 8pm</li>
+<li><strong>Sunday:</strong> 11am – 6pm</li>
+</ul>
+We have <strong>23 Shops</strong> across the Southeast. Our staff are genuine outdoor enthusiasts — not just sales folks. They're the best in the business.
+
+Want me to help you find the Shop nearest to you?`,
+    followups: ['Hiking gear', 'Shipping', 'Beach gear'],
+    offerEmail: false
+  },
+  shipping: {
+    text: `Here's the scoop on shipping 📦
+
+<ul>
+<li>🚚 <strong>Free shipping</strong> on orders over <strong>$75</strong></li>
+<li>⚡ Standard delivery: 3–5 business days</li>
+<li>🏃 Expedited: 2-day available at checkout</li>
+<li>↩️ <strong>Free returns</strong> within 60 days — no questions asked</li>
+<li>🏪 Or pick up in-store same day at any of our 23 Shops!</li>
+</ul>
+Most of our Guests hit the free shipping threshold easily — our average order is around $120. 😊`,
+    followups: ['Hiking gear', 'Beach gear', 'Store hours'],
+    offerEmail: false
+  },
+  beach: {
+    text: `Sun, sand, and good vibes — let's gear you up! 🌊 Here's what our beach-loving Guests swear by:
+
+<ul>
+<li><span class="rec-brand">Costa del Mar</span> — Best polarized lenses on the water. The Slack Tide style is our top seller.</li>
+<li><span class="rec-brand">Chubbies</span> — The Guests' favorite shorts. Quick-dry, fun prints, seriously comfy.</li>
+<li><span class="rec-brand">YETI</span> — Tundra coolers keep ice for days. The Rambler tumbler is a must for hot days on the water.</li>
+</ul>
+Heading somewhere specific? I can tailor picks for kayaking, paddleboarding, or just relaxing on the shore.`,
+    followups: ['Shipping', 'Size help', 'Email my picks'],
+    offerEmail: true
+  }
+};
+
+const INITIAL_QUICK = ['Hiking gear', 'Beach gear', 'Size help', 'Store hours', 'Shipping'];
+
+let chatOpen = false;
+let initialized = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  win.classList.toggle('open', chatOpen);
+  if (chatOpen && !initialized) { initialized = true; initChat(); }
+  if (chatOpen) setTimeout(() => document.getElementById('chat-input').focus(), 300);
+}
+
+function initChat() {
+  addBotMessage(`Hey there, adventurer! 👋 Welcome to <strong>Mountain High Outfitters</strong>.<br><br>I'm your Trail Guide — here to help you find the perfect gear, check sizing, or answer any questions. What brings you in today?`);
+  setQuickReplies(INITIAL_QUICK);
+}
+
+function addBotMessage(html, withEmail = false) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.innerHTML = html;
+  msgs.appendChild(div);
+  if (withEmail) {
+    const ec = document.createElement('div');
+    ec.className = 'email-capture';
+    ec.innerHTML = `<p>📧 Want me to email these picks to you?</p>
+    <form onsubmit="submitEmail(event, this)">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">Send ✓</button>
+    </form>`;
+    msgs.appendChild(ec);
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function setQuickReplies(options) {
+  const qr = document.getElementById('quick-replies');
+  qr.innerHTML = options.map(o =>
+    `<button class="qr-btn" onclick="handleQuickReply('${o}')">${o}</button>`
+  ).join('');
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const t = document.createElement('div');
+  t.className = 'msg bot typing-msg';
+  t.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(t);
+  msgs.scrollTop = msgs.scrollHeight;
+  return t;
+}
+
+function handleQuickReply(text) {
+  addUserMessage(text);
+  document.getElementById('quick-replies').innerHTML = '';
+  const t = showTyping();
+  setTimeout(() => { t.remove(); respond(text); }, 900 + Math.random() * 500);
+}
+
+function respond(text) {
+  const lower = text.toLowerCase();
+  let key = null;
+  if (lower.includes('hik')) key = 'hiking';
+  else if (lower.includes('size') || lower.includes('fit') || lower.includes('sizing')) key = 'size';
+  else if (lower.includes('hour') || lower.includes('open') || lower.includes('shop') || lower.includes('store')) key = 'hours';
+  else if (lower.includes('ship') || lower.includes('deliver') || lower.includes('return')) key = 'shipping';
+  else if (lower.includes('beach') || lower.includes('water') || lower.includes('surf') || lower.includes('costa') || lower.includes('yeti')) key = 'beach';
+
+  if (key) {
+    const r = RESPONSES[key];
+    addBotMessage(r.text, r.offerEmail);
+    setQuickReplies(r.followups);
+  } else {
+    addBotMessage(`Great question! Our team of outdoor experts would love to help with that. You can chat with a live staff member at any of our 23 Shops, or give us a call. In the meantime, here are some popular topics:`);
+    setQuickReplies(INITIAL_QUICK);
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addUserMessage(text);
+  document.getElementById('quick-replies').innerHTML = '';
+  const t = showTyping();
+  setTimeout(() => { t.remove(); respond(text); }, 1000 + Math.random() * 600);
+}
+
+function handleKey(e) { if (e.key === 'Enter') sendMessage(); }
+
+function submitEmail(e, form) {
+  e.preventDefault();
+  const email = form.querySelector('input').value;
+  const parent = form.closest('.email-capture');
+  parent.innerHTML = `<p style="color:var(--green);font-weight:700;text-align:center">✅ Done! Check your inbox — your picks are on the way, ${email.split('@')[0]}! Happy adventuring. 🏔️</p>`;
+  setTimeout(() => addBotMessage(`Awesome! Is there anything else I can help you find today?`) && setQuickReplies(INITIAL_QUICK), 800);
+}
+</script>
+</body>
+</html>
