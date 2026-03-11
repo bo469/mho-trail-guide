@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taptico — Tech Stack & Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1628;
+    --card-bg: #0f1f35;
+    --card-bg-2: #111d30;
+    --text: #e2e8f0;
+    --text-muted: #7a93b0;
+    --border: #1e3a5f;
+    --border-light: #243d5e;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59,130,246,0.15);
+    --green: #10b981;
+    --green-bg: rgba(16,185,129,0.1);
+    --purple: #8b5cf6;
+    --purple-bg: rgba(139,92,246,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --blue-bg: rgba(59,130,246,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59,130,246,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(139,92,246,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #060f1e 0%, #0d1f3c 50%, #091627 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(59,130,246,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--purple), transparent);
+    opacity: 0.5;
+  }
+  .header-left { display: flex; align-items: center; gap: 24px; }
+  .logo-text {
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo-dot { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+  .logo-divider { width: 1px; height: 40px; background: var(--border-light); }
+  .header-title h1 { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+  .header-title p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .header-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .meta-pill span.dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  /* MAIN */
+  .main { padding: 40px 0; }
+  .section { margin-bottom: 12px; }
+  .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .section-label .emoji { font-size: 18px; }
+  .section-label h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .section-label .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border) 0%, transparent 100%); }
+  /* LAYERS */
+  .layer {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    background: var(--card-bg);
+    position: relative;
+    overflow: hidden;
+  }
+  .layer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+  .layer.strategy::before { background: linear-gradient(90deg, var(--accent), var(--purple)); }
+  .layer.comms::before   { background: linear-gradient(90deg, var(--cyan), var(--accent)); }
+  .layer.core::before    { background: linear-gradient(90deg, var(--accent), #60a5fa); }
+  .layer.squad::before   { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+  .layer.sales::before   { background: linear-gradient(90deg, var(--green), #34d399); }
+  .layer.pm::before      { background: linear-gradient(90deg, var(--orange), #fbbf24); }
+  .layer.intel::before   { background: linear-gradient(90deg, var(--purple), #a78bfa); }
+  .layer.content::before { background: linear-gradient(90deg, var(--pink), #f472b6); }
+  .layer.delivery::before{ background: linear-gradient(90deg, var(--cyan), #67e8f9); }
+  .layer.finance::before { background: linear-gradient(90deg, var(--red), #f87171); }
+  /* FLOW ARROW */
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0;
+    position: relative;
+  }
+  .flow-arrow-inner { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .flow-arrow-line { width: 2px; height: 22px; background: linear-gradient(180deg, var(--accent) 0%, rgba(59,130,246,0.2) 100%); }
+  .flow-arrow-head { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--accent); opacity: 0.8; }
+  .flow-label {
+    position: absolute;
+    right: calc(50% - 140px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2px 10px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  /* PEOPLE */
+  .people-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .person-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 14px;
+    padding: 18px 24px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    transition: all 0.2s;
+  }
+  .person-card:hover { border-color: var(--accent); background: rgba(59,130,246,0.1); }
+  .person-avatar {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .person-avatar.nick { background: linear-gradient(135deg, var(--accent), var(--purple)); box-shadow: 0 0 20px rgba(59,130,246,0.4); }
+  .person-avatar.bo   { background: linear-gradient(135deg, var(--green), var(--cyan)); box-shadow: 0 0 20px rgba(16,185,129,0.4); }
+  .person-info h3 { font-size: 17px; font-weight: 700; color: #fff; }
+  .person-info .role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .person-info .detail { font-size: 11px; color: var(--accent); margin-top: 5px; opacity: 0.8; }
+  /* CHIPS */
+  .chips-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    padding: 8px 14px;
+    border: 1px solid;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .chip:hover { transform: translateY(-2px); }
+  .chip .chip-icon { font-size: 15px; flex-shrink: 0; }
+  .chip .chip-name { color: #fff; font-weight: 600; }
+  .chip .chip-desc { font-size: 11px; opacity: 0.6; color: var(--text); }
+  .chip.blue   { background: var(--blue-bg);   border-color: rgba(59,130,246,0.3);  color: var(--accent); }
+  .chip.green  { background: var(--green-bg);  border-color: rgba(16,185,129,0.3);  color: var(--green); }
+  .chip.purple { background: var(--purple-bg); border-color: rgba(139,92,246,0.3);  color: var(--purple); }
+  .chip.orange { background: var(--orange-bg); border-color: rgba(245,158,11,0.3);  color: var(--orange); }
+  .chip.pink   { background: var(--pink-bg);   border-color: rgba(236,72,153,0.3);  color: var(--pink); }
+  .chip.cyan   { background: var(--cyan-bg);   border-color: rgba(6,182,212,0.3);   color: var(--cyan); }
+  .chip.red    { background: var(--red-bg);    border-color: rgba(239,68,68,0.3);   color: var(--red); }
+  /* SQUAD */
+  .squad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .squad-group {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .squad-group:hover { border-color: var(--border-light); }
+  .squad-group-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .squad-group-header .g-icon { font-size: 15px; }
+  .squad-group-header h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+  .squad-group-header .count { margin-left: auto; font-size: 10px; color: var(--text-muted); background: rgba(255,255,255,0.05); border-radius: 10px; padding: 1px 7px; }
+  .agent-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .agent-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 20px;
+    border: 1px solid;
+    transition: all 0.15s;
+    cursor: default;
+  }
+  .agent-chip:hover { transform: translateY(-1px); }
+  .squad-group.research .squad-group-header h4 { color: var(--purple); }
+  .squad-group.research .agent-chip { background: var(--purple-bg); border-color: rgba(139,92,246,0.3); color: var(--purple); }
+  .squad-group.sales-ag .squad-group-header h4 { color: var(--green); }
+  .squad-group.sales-ag .agent-chip { background: var(--green-bg); border-color: rgba(16,185,129,0.3); color: var(--green); }
+  .squad-group.content-ag .squad-group-header h4 { color: var(--pink); }
+  .squad-group.content-ag .agent-chip { background: var(--pink-bg); border-color: rgba(236,72,153,0.3); color: var(--pink); }
+  .squad-group.ops-ag .squad-group-header h4 { color: var(--orange); }
+  .squad-group.ops-ag .agent-chip { background: var(--orange-bg); border-color: rgba(245,158,11,0.3); color: var(--orange); }
+  .squad-group.tech-ag .squad-group-header h4 { color: var(--accent); }
+  .squad-group.tech-ag .agent-chip { background: var(--blue-bg); border-color: rgba(59,130,246,0.3); color: var(--accent); }
+  .squad-group.client-ag .squad-group-header h4 { color: var(--cyan); }
+  .squad-group.client-ag .agent-chip { background: var(--cyan-bg); border-color: rgba(6,182,212,0.3); color: var(--cyan); }
+  .squad-group.finance-ag .squad-group-header h4 { color: var(--red); }
+  .squad-group.finance-ag .agent-chip { background: var(--red-bg); border-color: rgba(239,68,68,0.3); color: var(--red); }
+  .squad-group.strategy-ag .squad-group-header h4 { color: #a78bfa; }
+  .squad-group.strategy-ag .agent-chip { background: rgba(167,139,250,0.1); border-color: rgba(167,139,250,0.3); color: #a78bfa; }
+  /* LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .three-col { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+  /* TOOL CARDS */
+  .tool-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.2s;
+  }
+  .tool-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+  .tool-card .t-icon { font-size: 26px; margin-bottom: 10px; }
+  .tool-card .t-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .tool-card .t-role { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  .tool-card .t-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 10px;
+    border: 1px solid;
+    letter-spacing: 0.3px;
+  }
+  /* BADGES */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .badge.live    { background: rgba(16,185,129,0.1);  border-color: rgba(16,185,129,0.3);  color: var(--green); }
+  .badge.planned { background: rgba(245,158,11,0.1);  border-color: rgba(245,158,11,0.3);  color: var(--orange); }
+  .badge.core    { background: rgba(59,130,246,0.1);  border-color: rgba(59,130,246,0.3);  color: var(--accent); }
+  /* FLOW DIAGRAM */
+  .flow-diagram { display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 4px 0; -webkit-overflow-scrolling: touch; }
+  .flow-step { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .flow-step-box {
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.22);
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 110px;
+    transition: all 0.2s;
+  }
+  .flow-step-box:hover { border-color: var(--accent); background: rgba(59,130,246,0.14); }
+  .flow-step-num { font-size: 9px; font-weight: 700; color: var(--accent); letter-spacing: 0.8px; text-transform: uppercase; }
+  .flow-step-label { font-size: 12px; font-weight: 700; color: #fff; margin-top: 3px; }
+  .flow-step-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .flow-connector { display: flex; align-items: center; flex-shrink: 0; padding: 0 2px; }
+  .flow-connector-line { height: 2px; width: 24px; background: linear-gradient(90deg, rgba(59,130,246,0.8), rgba(59,130,246,0.2)); }
+  .flow-connector-arrow { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid rgba(59,130,246,0.6); }
+  /* PIPELINE */
+  .pipeline { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; overflow-x: auto; padding: 4px 0; }
+  .pipeline-step { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+  .pipeline-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(16,185,129,0.07);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    white-space: nowrap;
+    transition: all 0.2s;
+    min-width: 80px;
+    text-align: center;
+  }
+  .pipeline-box:hover { border-color: var(--green); background: rgba(16,185,129,0.12); }
+  .pipeline-box .pb-icon { font-size: 16px; margin-bottom: 3px; }
+  .pipeline-box .pb-label { font-size: 11px; color: #fff; font-weight: 700; }
+  .pipeline-box .pb-sub { font-size: 10px; color: var(--text-muted); }
+  .pipeline-arrow { width: 20px; height: 2px; background: linear-gradient(90deg, var(--green), rgba(16,185,129,0.3)); position: relative; flex-shrink: 0; }
+  .pipeline-arrow::after { content: ''; position: absolute; right: -1px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid rgba(16,185,129,0.6); }
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--accent) 0%, var(--purple) 50%, var(--green) 100%); opacity: 0.35; border-radius: 2px; }
+  .timeline-item { position: relative; margin-bottom: 14px; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot { position: absolute; left: -20px; top: 12px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; background: var(--bg); }
+  .timeline-item:nth-child(1) .timeline-dot { border-color: var(--accent); box-shadow: 0 0 8px rgba(59,130,246,0.5); }
+  .timeline-item:nth-child(2) .timeline-dot { border-color: var(--green); }
+  .timeline-item:nth-child(3) .timeline-dot { border-color: var(--purple); }
+  .timeline-item:nth-child(4) .timeline-dot { border-color: var(--orange); }
+  .timeline-item:nth-child(5) .timeline-dot { border-color: var(--cyan); }
+  .timeline-content { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+  .timeline-step { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+  .timeline-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .timeline-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  /* STACK SECTION */
+  .stack-section { margin-bottom: 8px; }
+  .stack-section h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+  /* HIGHLIGHT */
+  .highlight-box { background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.15); border-radius: 10px; padding: 12px 16px; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+  .highlight-box strong { color: var(--accent); }
+  /* STATS */
+  .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; text-align: center; transition: all 0.2s; }
+  .stat-card:hover { border-color: var(--border-light); }
+  .stat-value { font-size: 30px; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 5px; }
+  .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  /* LEGEND */
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  /* FOOTER */
+  .footer { border-top: 1px solid var(--border); padding: 24px 0 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-left { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .footer-right { display: flex; gap: 8px; flex-wrap: wrap; }
+  .footer-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: var(--text-muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; text-transform: uppercase; }
+  .gap { margin-bottom: 16px; }
+  @media (max-width: 768px) {
+    .header { padding: 20px 16px; }
+    .layer { padding: 18px 16px; }
+    .page-wrap { padding: 0 12px 60px; }
+    .flow-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-text">TAP<span class="logo-dot">.</span>TICO</div>
+    <div class="logo-divider"></div>
+    <div class="header-title">
+      <h1>Tech Stack &amp; Operating System</h1>
+      <p>Strategic Intelligence Overview &mdash; Confidential &mdash; March 2026</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-pill"><span class="dot"></span>&nbsp;32 Active Slingshots</div>
+    <div class="meta-pill">&#x1F6E0;&#xFE0F; 25+ Integrated Tools</div>
+    <div class="meta-pill">&#x26A1; Claude Sonnet 4.6</div>
+    <div class="meta-pill">&#x1F4C5; March 2026</div>
+  </div>
+</div>
+
+<div class="page-wrap">
+<div class="main">
+
+<!-- STATS -->
+<div class="gap"></div>
+<div class="stats-bar">
+  <div class="stat-card"><div class="stat-value">32</div><div class="stat-label">AI Slingshots</div></div>
+  <div class="stat-card"><div class="stat-value">25+</div><div class="stat-label">Integrated Tools</div></div>
+  <div class="stat-card"><div class="stat-value">45</div><div class="stat-label">YouTube Videos</div></div>
+  <div class="stat-card"><div class="stat-value">28</div><div class="stat-label">Podcast Episodes</div></div>
+  <div class="stat-card"><div class="stat-value">2x</div><div class="stat-label">Podcast Seasons</div></div>
+  <div class="stat-card"><div class="stat-value">&#x221E;</div><div class="stat-label">Scale Potential</div></div>
+</div>
+
+<!-- OPERATING FLOW -->
+<div class="gap"></div>
+<div class="section">
+  <div class="section-label"><span class="emoji">&#x26A1;</span><h2>The Taptico Operating Flow</h2><div class="line"></div></div>
+  <div class="layer core">
+    <div class="flow-diagram">
+      <div class="flow-step"><div class="flow-step-box"><div class="flow-step-num">Step 1</div><div class="flow-step-label">&#x1F4A1; Nick's Idea</div><div class="flow-step-sub">Vision / Opportunity</div></div></div>
+      <div class="flow-connector"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div>
+      <div class="flow-step"><div class="flow-step-box"><div class="flow-step-num">Step 2</div><div class="flow-step-label">&#x1F4F1; Telegram &#x2192; Bo</div><div class="flow-step-sub">Input Captured</div></div></div>
+      <div class="flow-connector"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div>
+      <div class="flow-step"><div class="flow-step-box"><div class="flow-step-num">Step 3</div><div class="flow-step-label">&#x1F3AF; Bo Routes</div><div class="flow-step-sub">Right Slingshot(s)</div></div></div>
+      <div class="flow-connector"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div>
+      <div class="flow-step"><div class="flow-step-box"><div class="flow-step-num">Step 4</div><div class="flow-step-label">&#x1F916; Execution</div><div class="flow-step-sub">Tools + Automation</div></div></div>
+      <div class="flow-connector"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div>
+      <div class="flow-step"><div class="flow-step-box"><div class="flow-step-num">Step 5</div><div class="flow-step-label">&#x1F4E6; Output</div><div class="flow-step-sub">Clients / Leads / Content</div></div></div>
+      <div class="flow-connector"><div class="flow-connector-line"></div><div class="flow-connector-arrow"></div></div>
+      <div class="flow-step"><div class="flow-step-box"><div class="flow-step-num">Step 6</div><div class="flow-step-label">&#x1F4CA; Mission Control</div><div class="flow-step-sub">Track Everything</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STRATEGY LAYER -->
+<div class="gap"></div>
+<div class="section">
+  <div class="section-label"><span class="emoji">&#x1F9E0;</span><h2>Strategy Layer &mdash; Command &amp; Control</h2><div class="line"></div></div>
+  <div class="layer strategy">
+    <div class="people-row">
+      <div class="person-card">
+        <div class="person-avatar nick">NT</div>
+        <div class="person-info">
+          <h3>Nick Tapp</h3>
+          <div class="role">CEO &amp; Visionary</div>
+          <div class="detail">&#x1F4F1; Telegram &#x2192; Instagram &#x2192; Ideas &#x2192; Bo</div>
+        </div>
+        <div style="margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+          <span class="badge live">&#x25CF; LIVE</span>
+          <span class="badge core">FOUNDER</span>
+        </div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar bo">Bo</div>
+        <div class="person-info">
+          <h3>Bo</h3>
+          <div class="role">CAO &mdash; Chief AI Officer &amp; Orchestrator</div>
+          <div class="detail">Receives all inputs &#x2192; Routes to squad &#x2192; Manages everything</div>
+        </div>
+        <div style="margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+          <span class="badge live">&#x25CF; LIVE</span>
+          <span class="badge core">HQ</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:18px;">
+      <div class="stack-section"><h3>Human Team</h3></div>
+      <div class="chips-row">
+        <div class="chip blue"><span class="chip-icon">&#x1F468;&#x200D;&#x1F4BC;</span><span class="chip-name">Dave Clapper</span><span class="chip-desc">Co-founder &bull; Dave Learns AI Podcast</span></div>
+        <div class="chip blue"><span class="chip-icon">&#x1F3AF;</span><span class="chip-name">Tribble Reese</span><span class="chip-desc">Marketing Lead &bull; Instagram</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flow-arrow">
+  <div class="flow-arrow-inner"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+  <div class="flow-label">via Telegram &amp; Discord</div>
+</div>
+
+<!-- COMMS -->
+<div class="section">
+  <div class="section-label"><span class="emoji">&#x1F4E1;</span><h2>Communication Channels</h2><div class="line"></div></div>
+  <div class="layer comms">
+    <div class="chips-row">
+      <div class="chip cyan"><span class="chip-icon">&#x2708;&#xFE0F;</span><div><div class="chip-name">Telegram</div><div class="chip-desc">Nick's primary interface with Bo &bull; Real-time commands</div></div></div>
+      <div class="chip blue"><span class="chip-icon">&#x1F4AC;</span><div><div class="chip-name">Discord</div><div class="chip-desc">Each Slingshot has their own channel &bull; Inter-agent comms</div></div></div>
+      <div class="chip green"><span class="chip-icon">&#x1F4F1;</span><div><div class="chip-name">iMessage / SMS</div><div class="chip-desc">Backup comms channel</div></div></div>
+      <div class="chip purple"><span class="chip-icon">&#x1F4E7;</span><div><div class="chip-name">Gmail</div><div class="chip-desc">bo@taptico.com &bull; Inbox zero mission &bull; Client comms</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="flow-arrow">
+  <div class="flow-arrow-inner"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+  <div class="flow-label">routed through OpenClaw</div>
+</div>
+
+<!-- CORE PLATFORM -->
+<div class="section">
+  <div class="section-label"><span class="emoji">&#x1F6E0;&#xFE0F;</span><h2>Core Platform &mdash; The Engine</h2><div class="line"></div></div>
+  <div class="layer core">
+    <div class="three-col">
+      <div class="tool-card" style="border-color:rgba(59,130,246,0.35);background:rgba(59,130,246,0.06);">
+        <div class="t-icon">&#x1F9BE;</div>
+        <div class="t-name">OpenClaw</div>
+        <div class="t-role">The orchestration hub. Connects every agent, every tool, every workflow. The nervous system of Taptico.</div>
+        <span class="t-tag" style="background:var(--blue-bg);border-color:rgba(59,130,246,0.4);color:var(--accent);">ORCHESTRATION HUB</span>
+      </div>
+      <div class="tool-card" style="border-color:rgba(139,92,246,0.35);background:rgba(139,92,246,0.06);">
+        <div class="t-icon">&#x1F9E0;</div>
+        <div class="t-name">Claude Sonnet 4.6</div>
+        <div class="t-role">The AI brain powering all 32 Slingshots. Anthropic model. $100 auto-reload when balance hits $5.</div>
+        <span class="t-tag" style="background:var(--purple-bg);border-color:rgba(139,92,246,0.4);color:var(--purple);">AI BRAIN</span>
+      </div>
+      <div class="tool-card" style="border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.06);">
+        <div class="t-icon">&#x26A1;</div>
+        <div class="t-name">n8n</div>
+        <div class="t-role">Workflow automation engine. Connects tools, syncs data, runs pipelines. Powers Asana &#x2194; Mission Control sync.</div>
+        <span class="t-tag" style="background:var(--orange-bg);border-color:rgba(245,158,11,0.4);color:var(--orange);">AUTOMATION</span>
+      </div>
+      <div class="tool-card" style="border-color:rgba(6,182,212,0.35);background:rgba(6,182,212,0.06);">
+        <div class="t-icon">&#x1F419;</div>
+        <div class="t-name">GitHub</div>
+        <div class="t-role">Code repositories for all automation, scripts, and custom tools. Account: bo469.</div>
+        <span class="t-tag" style="background:var(--cyan-bg);border-color:rgba(6,182,212,0.4);color:var(--cyan);">CODE REPOS</span>
+      </div>
+      <div class="tool-card" style="border-color:rgba(16,185,129,0.35);background:rgba(16,185,129,0.06);">
+        <div class="t-icon">&#x1F50D;</div>
+        <div class="t-name">Web Search MCP</div>
+        <div class="t-role">Real-time web research available to any agent via MCP protocol. Live data, any topic, any time.</div>
+        <span class="t-tag" style="background:var(--green-bg);border-color:rgba(16,185,129,0.4);color:var(--green);">LIVE RESEARCH</span>
+      </div>
+      <div class="tool-card" style="border-color:rgba(236,72,153,0.35);background:rgba(236,72,153,0.06);">
+        <div class="t-icon">&#x1F4C1;</div>
+        <div class="t-name">Google Workspace</div>
+        <div class="t-role">Gmail, Drive, Docs, Sheets, Calendar. The collaborative backbone shared across all humans and agents.</div>
+        <span class="t-tag" style="background:var(--pink-bg);border-color:rgba(236,72,153,0.4);color:var(--pink);">COLLABORATION</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flow-arrow">
+  <div class="flow-arrow-inner"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+  <div class="flow-label">dispatched to specialists</div>
+</div>
+
+<!-- SLINGSHOT SQUAD -->
+<div class="section">
+  <div class="section-label"><span class="emoji">&#x1F916;</span><h2>The Slingshot Squad &mdash; 32 AI Agents</h2><div class="line"></div></div>
+  <div class="layer squad">
+    <div class="squad-grid">
+      <div class="squad-group research">
+        <div class="squad-group-header"><span class="g-icon">&#x1F52C;</span><h4>Research &amp; Intel</h4><span class="count">5 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Iris</span><span class="agent-chip">Pierce</span><span class="agent-chip">Oracle</span><span class="agent-chip">Cipher</span><span class="agent-chip">Sage</span></div>
+      </div>
+      <div class="squad-group sales-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x1F4B0;</span><h4>Sales &amp; Outreach</h4><span class="count">4 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Vince</span><span class="agent-chip">Serpico</span><span class="agent-chip">Don</span><span class="agent-chip">Otto</span></div>
+      </div>
+      <div class="squad-group content-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x270D;&#xFE0F;</span><h4>Content &amp; Creative</h4><span class="count">7 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Quill</span><span class="agent-chip">Scribe</span><span class="agent-chip">Connie</span><span class="agent-chip">Herbert</span><span class="agent-chip">Maverick</span><span class="agent-chip">Homer</span><span class="agent-chip">Murphy</span></div>
+      </div>
+      <div class="squad-group ops-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x2699;&#xFE0F;</span><h4>Operations &amp; PM</h4><span class="count">5 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Coach</span><span class="agent-chip">Axis</span><span class="agent-chip">Maya</span><span class="agent-chip">Protocol</span><span class="agent-chip">Harbor</span></div>
+      </div>
+      <div class="squad-group tech-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x1F4BB;</span><h4>Technical</h4><span class="count">4 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Ada</span><span class="agent-chip">Forge</span><span class="agent-chip">Knox</span><span class="agent-chip">Radar</span></div>
+      </div>
+      <div class="squad-group client-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x1F91D;</span><h4>Client Success</h4><span class="count">3 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Doc</span><span class="agent-chip">Garrison</span><span class="agent-chip">Lucy</span></div>
+      </div>
+      <div class="squad-group finance-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x2696;&#xFE0F;</span><h4>Finance &amp; Legal</h4><span class="count">3 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Ledger</span><span class="agent-chip">Advocate</span><span class="agent-chip">Underwriter</span></div>
+      </div>
+      <div class="squad-group strategy-ag">
+        <div class="squad-group-header"><span class="g-icon">&#x265F;&#xFE0F;</span><h4>Strategy</h4><span class="count">2 agents</span></div>
+        <div class="agent-chips"><span class="agent-chip">Astor</span><span class="agent-chip">Atlas</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flow-arrow">
+  <div class="flow-arrow-inner"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+  <div class="flow-label">powered by specialized stacks</div>
+</div>
+
+<!-- SALES + PM -->
+<div class="two-col gap">
+  <div class="section">
+    <div class="section-label"><span class="emoji">&#x1F4BC;</span><h2>Sales &amp; Outreach Stack</h2><div class="line"></div></div>
+    <div class="layer sales">
+      <div class="chips-row" style="flex-direction:column;gap:10px;">
+        <div class="chip green" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F3C6;</span>
+          <div><div class="chip-name">GHL &mdash; Go High Level</div><div class="chip-desc">CRM &bull; Funnels &bull; Smart websites &bull; Client portals &bull; Booking &bull; Automation</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip green" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F4E8;</span>
+          <div><div class="chip-name">Instantly.ai</div><div class="chip-desc">Cold email &bull; TapticoSolutions.com &amp; TapticoAI.com domains</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip green" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F3AF;</span>
+          <div><div class="chip-name">Apollo.io</div><div class="chip-desc">Lead enrichment &bull; Contact data &bull; Org intelligence</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip green" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F5FA;&#xFE0F;</span>
+          <div><div class="chip-name">Lead Machine</div><div class="chip-desc">Google Maps scrape &#x2192; smart website preview &#x2192; GHL import</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="stack-section"><h3>ABM Outbound Pipeline</h3></div>
+        <div class="pipeline">
+          <div class="pipeline-step"><div class="pipeline-box"><div class="pb-icon">&#x1F4BC;</div><div class="pb-label">LinkedIn</div><div class="pb-sub">Prospect</div></div></div>
+          <div class="pipeline-arrow"></div>
+          <div class="pipeline-step"><div class="pipeline-box"><div class="pb-icon">&#x1F3AF;</div><div class="pb-label">Apollo</div><div class="pb-sub">Enrich</div></div></div>
+          <div class="pipeline-arrow"></div>
+          <div class="pipeline-step"><div class="pipeline-box"><div class="pb-icon">&#x1F4E8;</div><div class="pb-label">Instantly</div><div class="pb-sub">Email seq</div></div></div>
+          <div class="pipeline-arrow"></div>
+          <div class="pipeline-step"><div class="pipeline-box"><div class="pb-icon">&#x2709;&#xFE0F;</div><div class="pb-label">Handwritten</div><div class="pb-sub">Letters</div></div></div>
+          <div class="pipeline-arrow"></div>
+          <div class="pipeline-step"><div class="pipeline-box" style="background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.3);color:var(--accent);"><div class="pb-icon">&#x1F91D;</div><div class="pb-label">GHL</div><div class="pb-sub">Converted</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><span class="emoji">&#x1F4CA;</span><h2>Project Management</h2><div class="line"></div></div>
+    <div class="layer pm">
+      <div class="chips-row" style="flex-direction:column;gap:10px;">
+        <div class="chip orange" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F4CB;</span>
+          <div><div class="chip-name">Asana</div><div class="chip-desc">Source of truth &bull; L10 &bull; Slingshot Dispatch &bull; Idea Inbox &bull; Admin: Bo@taptico.co</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip orange" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F4CA;</span>
+          <div><div class="chip-name">Mission Control</div><div class="chip-desc">Google Sheets dashboard &bull; slingshots.taptico.com &bull; Real-time KPIs</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip orange" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x26A1;</span>
+          <div><div class="chip-name">n8n Sync</div><div class="chip-desc">Asana &#x2194; Mission Control automatic sync &bull; Data always fresh</div></div>
+          <span class="badge live" style="margin-left:auto;">AUTO</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="stack-section"><h3>Execution Flow</h3></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-step">Input</div>
+              <div class="timeline-title">Idea Inbox &#x2192; Asana Task</div>
+              <div class="timeline-desc">Nick drops idea &#x2192; Bo captures &#x2192; Task with owner + deadline</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-step">Dispatch</div>
+              <div class="timeline-title">Slingshot Dispatch</div>
+              <div class="timeline-desc">Bo assigns right agent(s) via Discord channels</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-step">Execution</div>
+              <div class="timeline-title">Agent Works Task</div>
+              <div class="timeline-desc">Slingshot executes with their specialized tools</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-step">Tracking</div>
+              <div class="timeline-title">Mission Control Updated</div>
+              <div class="timeline-desc">n8n syncs status &#x2192; Dashboard reflects reality</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-step">Review</div>
+              <div class="timeline-title">L10 Scorecard</div>
+              <div class="timeline-desc">Weekly metrics &bull; Blockers escalated &bull; Wins celebrated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTEL + CONTENT -->
+<div class="two-col gap">
+  <div class="section">
+    <div class="section-label"><span class="emoji">&#x1F50D;</span><h2>Intelligence &amp; Research</h2><div class="line"></div></div>
+    <div class="layer intel">
+      <div class="chips-row">
+        <div class="chip purple"><span class="chip-icon">&#x1F310;</span><div><div class="chip-name">Perplexity</div><div class="chip-desc">AI-powered deep web research with citations</div></div></div>
+        <div class="chip purple"><span class="chip-icon">&#x1F3AF;</span><div><div class="chip-name">Apollo.io</div><div class="chip-desc">Contact + company enrichment</div></div></div>
+        <div class="chip purple"><span class="chip-icon">&#x1F50E;</span><div><div class="chip-name">Web Search MCP</div><div class="chip-desc">Real-time search for any agent</div></div></div>
+        <div class="chip purple"><span class="chip-icon">&#x1F4C8;</span><div><div class="chip-name">Google Search Console</div><div class="chip-desc">SEO performance tracking</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><span class="emoji">&#x1F4E3;</span><h2>Content &amp; Marketing</h2><div class="line"></div></div>
+    <div class="layer content">
+      <div class="chips-row">
+        <div class="chip pink"><span class="chip-icon">&#x25B6;&#xFE0F;</span><div><div class="chip-name">YouTube</div><div class="chip-desc">@TapticoSolutions &bull; 45 videos</div></div><span class="badge live" style="margin-left:4px;">45</span></div>
+        <div class="chip pink"><span class="chip-icon">&#x1F4F8;</span><div><div class="chip-name">Instagram</div><div class="chip-desc">Nick, Dave, Tribble &bull; Reels + posts</div></div></div>
+        <div class="chip pink"><span class="chip-icon">&#x1F4BC;</span><div><div class="chip-name">LinkedIn</div><div class="chip-desc">BD channel &bull; Thought leadership</div></div></div>
+        <div class="chip pink"><span class="chip-icon">&#x1F399;&#xFE0F;</span><div><div class="chip-name">Dave Learns AI</div><div class="chip-desc">Podcast &bull; 28 eps &bull; Season 2 active</div></div><span class="badge live" style="margin-left:4px;">S2</span></div>
+        <div class="chip pink"><span class="chip-icon">&#x1F3A4;</span><div><div class="chip-name">Taptico Talks</div><div class="chip-desc">Company narrative podcast</div></div></div>
+        <div class="chip pink"><span class="chip-icon">&#x1F4AC;</span><div><div class="chip-name">ManyChat</div><div class="chip-desc">Comment trigger lead gen</div></div><span class="badge planned" style="margin-left:4px;">PLANNED</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERY + FINANCIAL -->
+<div class="two-col gap">
+  <div class="section">
+    <div class="section-label"><span class="emoji">&#x1F3D7;&#xFE0F;</span><h2>Delivery &amp; Client Tools</h2><div class="line"></div></div>
+    <div class="layer delivery">
+      <div class="chips-row" style="flex-direction:column;gap:10px;">
+        <div class="chip cyan" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F916;</span>
+          <div><div class="chip-name">Manus AI</div><div class="chip-desc">Builds client portals, smart websites, proposal PDFs</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip cyan" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F3C6;</span>
+          <div><div class="chip-name">GHL &mdash; Client Side</div><div class="chip-desc">Client CRM &bull; Booking &bull; Intake &bull; Automated nurture</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip cyan" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F310;</span>
+          <div><div class="chip-name">Client Portals</div><div class="chip-desc">CIG.taptico.com &bull; slingshots.taptico.com &bull; Custom per client</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip cyan" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F4C1;</span>
+          <div><div class="chip-name">Google Workspace</div><div class="chip-desc">Gmail &bull; Drive &bull; Docs &bull; Sheets &bull; Calendar</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label"><span class="emoji">&#x1F4B0;</span><h2>Financial &amp; Infrastructure</h2><div class="line"></div></div>
+    <div class="layer finance">
+      <div class="chips-row" style="flex-direction:column;gap:10px;">
+        <div class="chip red" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F9E0;</span>
+          <div><div class="chip-name">Anthropic</div><div class="chip-desc">AI compute &bull; $100 auto-reload when balance hits $5</div></div>
+          <span class="badge live" style="margin-left:auto;">AUTO</span>
+        </div>
+        <div class="chip red" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F4CB;</span>
+          <div><div class="chip-name">Asana</div><div class="chip-desc">Admin: Bo@taptico.co &bull; PM subscription</div></div>
+          <span class="badge live" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="chip red" style="width:100%;padding:10px 14px;">
+          <span class="chip-icon">&#x1F4E8;</span>
+          <div><div class="chip-name">Instantly.ai</div><div class="chip-desc">Cold outreach platform &bull; Active campaigns</div></div>
+          <span class="badge live" style="margin-left:auto;">ACTIVE</span>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="highlight-box">
+          <strong>Domains:</strong> TapticoSolutions.com &bull; TapticoAI.com<br>
+          <strong>Cold Email:</strong> Both domains active on Instantly.ai<br>
+          <strong>AI Budget:</strong> Auto-managed &mdash; no manual reloading required
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="gap"></div>
+<div class="section">
+  <div class="section-label"><span class="emoji">&#x1F5FA;&#xFE0F;</span><h2>Legend</h2><div class="line"></div></div>
+  <div class="layer" style="padding:20px 24px;">
+    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Tool Categories</div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent);"></div>Core Platform &amp; Comms</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div>Sales &amp; Outreach</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--orange);"></div>Project Management</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--purple);"></div>Intelligence &amp; Research</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--pink);"></div>Content &amp; Marketing</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--cyan);"></div>Delivery &amp; Client Tools</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--red);"></div>Financial Infrastructure</div>
+        </div>
+      </div>
+      <div style="border-left:1px solid var(--border);padding-left:24px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Status Badges</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="legend-item"><span class="badge live">&#x25CF; LIVE</span>&nbsp;&mdash; Active in production</div>
+          <div class="legend-item"><span class="badge planned">PLANNED</span>&nbsp;&mdash; On roadmap, not yet live</div>
+          <div class="legend-item"><span class="badge core">CORE</span>&nbsp;&mdash; Mission critical</div>
+        </div>
+      </div>
+      <div style="border-left:1px solid var(--border);padding-left:24px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Agent Groups</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;font-size:12px;color:var(--text-muted);">
+          <div>&#x1F52C; <span style="color:var(--purple);">Research &amp; Intel</span> &mdash; 5</div>
+          <div>&#x1F4B0; <span style="color:var(--green);">Sales &amp; Outreach</span> &mdash; 4</div>
+          <div>&#x270D;&#xFE0F; <span style="color:var(--pink);">Content &amp; Creative</span> &mdash; 7</div>
+          <div>&#x2699;&#xFE0F; <span style="color:var(--orange);">Operations &amp; PM</span> &mdash; 5</div>
+          <div>&#x1F4BB; <span style="color:var(--accent);">Technical</span> &mdash; 4</div>
+          <div>&#x1F91D; <span style="color:var(--cyan);">Client Success</span> &mdash; 3</div>
+          <div>&#x2696;&#xFE0F; <span style="color:var(--red);">Finance &amp; Legal</span> &mdash; 3</div>
+          <div>&#x265F;&#xFE0F; <span style="color:#a78bfa;">Strategy</span> &mdash; 2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="gap"></div>
+<div class="footer">
+  <div class="footer-left">
+    <strong style="color:var(--text);">Taptico Solutions</strong> &mdash; Helping small businesses outmaneuver Fortune 500 giants through AI + elite execution.<br>
+    Generated by <strong style="color:var(--accent);">Forge</strong> &bull; Taptico Slingshot Squad &bull; March 2026 &bull; Confidential
+  </div>
+  <div class="footer-right">
+    <span class="footer-badge">Confidential</span>
+    <span class="footer-badge">Internal Use</span>
+    <span class="footer-badge">March 2026</span>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+  // Animate elements on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.layer, .stat-card, .squad-group, .tool-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    el.style.transition = `opacity 0.4s ease ${i * 0.03}s, transform 0.4s ease ${i * 0.03}s, border-color 0.2s, background 0.2s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

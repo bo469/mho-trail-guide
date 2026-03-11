@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taptico Solutions — AI Operations Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a1628; --card: #0f1f35; --card2: #132540; --accent: #3b82f6;
+      --accent2: #60a5fa; --border: rgba(59,130,246,0.18); --text: #e2e8f0;
+      --muted: #94a3b8; --green: #10b981; --purple: #8b5cf6; --red: #ef4444; --amber: #f59e0b;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background: var(--bg); color: var(--text); min-height:100vh; }
+
+    /* ── Page Shell ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 40px 32px; }
+
+    /* ── Header Bar ── */
+    .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:16px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-mark { width:48px; height:48px; background:linear-gradient(135deg,#3b82f6,#8b5cf6); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; color:#fff; letter-spacing:-1px; flex-shrink:0; }
+    .brand-text h1 { font-size:1.4rem; font-weight:800; color:#fff; letter-spacing:-0.02em; }
+    .brand-text p { font-size:0.78rem; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-top:2px; }
+    .topbar-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+    .date-badge { font-size:0.8rem; color:var(--muted); background:var(--card); border:1px solid var(--border); padding:6px 14px; border-radius:20px; }
+    .confidential { font-size:0.68rem; color:rgba(239,68,68,0.7); border:1px solid rgba(239,68,68,0.25); padding:4px 10px; border-radius:20px; letter-spacing:0.08em; text-transform:uppercase; }
+
+    /* ── Hero pitch ── */
+    .hero { text-align:center; margin-bottom:44px; padding:40px 24px; background:linear-gradient(135deg,rgba(59,130,246,0.08),rgba(139,92,246,0.08)); border:1px solid var(--border); border-radius:20px; position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; background:radial-gradient(circle,rgba(59,130,246,0.12),transparent 70%); pointer-events:none; }
+    .hero::after { content:''; position:absolute; bottom:-60px; left:-60px; width:200px; height:200px; background:radial-gradient(circle,rgba(139,92,246,0.12),transparent 70%); pointer-events:none; }
+    .hero-tag { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.3); padding:4px 14px; border-radius:20px; margin-bottom:16px; }
+    .hero h2 { font-size:2rem; font-weight:900; color:#fff; letter-spacing:-0.03em; line-height:1.15; margin-bottom:14px; }
+    .hero h2 span { background:linear-gradient(90deg,#3b82f6,#8b5cf6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero p { font-size:1rem; color:var(--muted); max-width:640px; margin:0 auto; line-height:1.65; }
+    .hero p strong { color:var(--text); }
+
+    /* ── Squad Stats ── */
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:32px; }
+    @media(max-width:700px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+    .stat-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px 16px; text-align:center; transition:transform 0.15s,border-color 0.2s; }
+    .stat-card:hover { transform:translateY(-2px); border-color:rgba(59,130,246,0.4); }
+    .stat-num { font-size:2.2rem; font-weight:900; letter-spacing:-0.04em; line-height:1; margin-bottom:6px; }
+    .stat-label { font-size:0.72rem; color:var(--muted); font-weight:500; text-transform:uppercase; letter-spacing:0.06em; }
+    .stat-sub { font-size:0.65rem; color:#475569; margin-top:4px; }
+
+    /* ── Key Metrics ── */
+    .metrics-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:32px; }
+    @media(max-width:700px){.metrics-row{grid-template-columns:repeat(2,1fr)}}
+    .metric-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 16px; position:relative; overflow:hidden; transition:transform 0.15s; }
+    .metric-card:hover { transform:translateY(-2px); }
+    .metric-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; border-radius:14px 14px 0 0; }
+    .m-mrr::before { background:linear-gradient(90deg,#10b981,#34d399); }
+    .m-q1::before { background:linear-gradient(90deg,#3b82f6,#60a5fa); }
+    .m-clients::before { background:linear-gradient(90deg,#8b5cf6,#a78bfa); }
+    .m-margin::before { background:linear-gradient(90deg,#f59e0b,#fcd34d); }
+    .metric-icon { font-size:1.4rem; margin-bottom:8px; }
+    .metric-val { font-size:1.65rem; font-weight:900; letter-spacing:-0.03em; color:#fff; line-height:1; margin-bottom:4px; }
+    .metric-label { font-size:0.72rem; color:var(--muted); font-weight:500; }
+    .metric-context { font-size:0.65rem; color:#475569; margin-top:4px; }
+
+    /* ── Two Column ── */
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px; }
+    @media(max-width:700px){.two-col{grid-template-columns:1fr}}
+
+    /* ── Projects ── */
+    .section-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .section-card h3 { font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .section-card h3::after { content:''; flex:1; height:1px; background:var(--border); }
+    .project-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid rgba(59,130,246,0.06); }
+    .project-row:last-child { border-bottom:none; padding-bottom:0; }
+    .project-row-left { display:flex; flex-direction:column; gap:2px; }
+    .pr-name { font-size:0.83rem; font-weight:600; color:#fff; }
+    .pr-owner { font-size:0.7rem; color:var(--muted); }
+    .pr-badge { font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; padding:3px 8px; border-radius:20px; white-space:nowrap; flex-shrink:0; }
+    .b-done { background:rgba(16,185,129,0.15); color:#10b981; }
+    .b-urgent { background:rgba(239,68,68,0.15); color:#ef4444; }
+    .b-progress { background:rgba(245,158,11,0.15); color:#f59e0b; }
+    .b-completing { background:rgba(59,130,246,0.15); color:#60a5fa; }
+
+    /* ── How It Works ── */
+    .flow-section { margin-bottom:32px; }
+    .flow-section h3 { font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:20px; display:flex; align-items:center; gap:8px; }
+    .flow-section h3::after { content:''; flex:1; height:1px; background:var(--border); }
+    .flow { display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; }
+    .flow-node { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; text-align:center; flex:1; min-width:140px; max-width:200px; transition:transform 0.15s,border-color 0.2s; }
+    .flow-node:hover { transform:translateY(-3px); border-color:rgba(59,130,246,0.5); }
+    .flow-icon { font-size:1.8rem; margin-bottom:8px; }
+    .flow-name { font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:4px; }
+    .flow-role { font-size:0.68rem; color:var(--muted); }
+    .flow-arrow { font-size:1.2rem; color:rgba(59,130,246,0.5); padding:0 8px; flex-shrink:0; }
+
+    /* ── Slingshot Pitch ── */
+    .pitch-card { background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.1)); border:1px solid rgba(59,130,246,0.3); border-radius:14px; padding:24px 28px; margin-bottom:32px; position:relative; overflow:hidden; }
+    .pitch-card::before { content:'"'; position:absolute; top:-10px; left:16px; font-size:120px; color:rgba(59,130,246,0.08); font-family:Georgia,serif; line-height:1; pointer-events:none; }
+    .pitch-label { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:10px; }
+    .pitch-text { font-size:1.05rem; color:var(--text); line-height:1.7; font-weight:400; }
+    .pitch-text strong { color:#fff; font-weight:700; }
+
+    /* ── Slingshot Groups ── */
+    .squads-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:32px; }
+    @media(max-width:700px){.squads-grid{grid-template-columns:repeat(2,1fr)}}
+    .squad-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; }
+    .squad-dot { width:10px; height:10px; border-radius:50%; margin:0 auto 8px; }
+    .squad-name { font-size:0.7rem; font-weight:700; color:#fff; margin-bottom:3px; }
+    .squad-members { font-size:0.62rem; color:var(--muted); line-height:1.4; }
+
+    /* ── Footer ── */
+    .footer { display:flex; align-items:center; justify-content:space-between; padding-top:24px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+    .footer-left { font-size:0.72rem; color:#334155; }
+    .footer-right { display:flex; align-items:center; gap:12px; }
+    .footer-badge { font-size:0.68rem; color:var(--muted); background:var(--card); border:1px solid var(--border); padding:4px 10px; border-radius:20px; }
+    .powered { font-size:0.68rem; color:#334155; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── Top Bar ── -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div class="brand-text">
+        <h1>Taptico Solutions</h1>
+        <p>AI Operations Dashboard</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="date-badge">📅 March 9, 2026</div>
+      <div class="confidential">🔒 Confidential — Teak Shore Review</div>
+    </div>
+  </div>
+
+  <!-- ── Hero Pitch ── -->
+  <div class="hero">
+    <div class="hero-tag">Mission Control Snapshot</div>
+    <h2>32 AI Agents.<br><span>One Unfair Advantage.</span></h2>
+    <p>
+      Taptico deploys a coordinated squad of <strong>32 specialized AI Slingshots</strong> — each purpose-built to replace what used to require entire agency departments.
+      We've turned small-business operations into enterprise-grade machines, at a fraction of the cost.
+    </p>
+  </div>
+
+  <!-- ── Squad Stats ── -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" style="color:#3b82f6">32</div>
+      <div class="stat-label">Active Slingshots</div>
+      <div class="stat-sub">AI agents deployed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#10b981">8</div>
+      <div class="stat-label">Cron Jobs Live</div>
+      <div class="stat-sub">Running 24/7/365</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#8b5cf6">15+</div>
+      <div class="stat-label">Tools Integrated</div>
+      <div class="stat-sub">Asana, n8n, Apollo &amp; more</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#f59e0b">5</div>
+      <div class="stat-label">Squads Operating</div>
+      <div class="stat-sub">Sales · Intel · Ops · Creative · CS</div>
+    </div>
+  </div>
+
+  <!-- ── Key Metrics ── -->
+  <div class="metrics-row">
+    <div class="metric-card m-mrr">
+      <div class="metric-icon">💰</div>
+      <div class="metric-val">$50K</div>
+      <div class="metric-label">MRR Target</div>
+      <div class="metric-context">Monthly Recurring Revenue goal</div>
+    </div>
+    <div class="metric-card m-q1">
+      <div class="metric-icon">🎯</div>
+      <div class="metric-val">Q1 2026</div>
+      <div class="metric-label">Target Timeline</div>
+      <div class="metric-context">Revenue ramp milestone</div>
+    </div>
+    <div class="metric-card m-clients">
+      <div class="metric-icon">🤝</div>
+      <div class="metric-val">5</div>
+      <div class="metric-label">Target Clients</div>
+      <div class="metric-context">Enterprise-tier focus accounts</div>
+    </div>
+    <div class="metric-card m-margin">
+      <div class="metric-icon">📈</div>
+      <div class="metric-val">91%</div>
+      <div class="metric-label">Gross Margin</div>
+      <div class="metric-context">AI-native cost structure</div>
+    </div>
+  </div>
+
+  <!-- ── Pitch ── -->
+  <div class="pitch-card">
+    <div class="pitch-label">The Slingshot Pitch</div>
+    <div class="pitch-text">
+      <strong>Slingshots are specialized AI agents that give small businesses Fortune 500 firepower</strong> — each one purpose-built for a specific function: prospecting, cold outreach, content, operations, client success, and more.
+      We deploy them as a coordinated squad so our clients can punch far above their weight class, without hiring a single additional person.
+    </div>
+  </div>
+
+  <!-- ── How It Works ── -->
+  <div class="flow-section">
+    <h3>How It Works</h3>
+    <div class="flow">
+      <div class="flow-node">
+        <div class="flow-icon">👤</div>
+        <div class="flow-name">Nick</div>
+        <div class="flow-role">Founder · Strategy</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-icon">🎯</div>
+        <div class="flow-name">Bo</div>
+        <div class="flow-role">CAO · Orchestration</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" style="border-color:rgba(59,130,246,0.4);background:rgba(59,130,246,0.06)">
+        <div class="flow-icon">⚡</div>
+        <div class="flow-name">32 Slingshots</div>
+        <div class="flow-role">Execution · Automation</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-icon">🏢</div>
+        <div class="flow-name">Clients</div>
+        <div class="flow-role">Results · Revenue</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Active Projects + Squads ── -->
+  <div class="two-col">
+    <div class="section-card">
+      <h3>Active Projects — This Week</h3>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Asana + n8n + Mission Control</div>
+          <div class="pr-owner">Ada · Operations</div>
+        </div>
+        <span class="pr-badge b-completing">Completing</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Teak Shore Investor Prep</div>
+          <div class="pr-owner">Iris + Oracle · Intelligence</div>
+        </div>
+        <span class="pr-badge b-urgent">⚡ Urgent</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Sage Repo Audit</div>
+          <div class="pr-owner">Sage · Intelligence</div>
+        </div>
+        <span class="pr-badge b-progress">In Progress</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Tech Stack Org Chart</div>
+          <div class="pr-owner">Forge · Content/Creative</div>
+        </div>
+        <span class="pr-badge b-done">Done ✓</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Slingshot Catalog Expansion</div>
+          <div class="pr-owner">Oracle · Intelligence</div>
+        </div>
+        <span class="pr-badge b-done">Done ✓</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Content Authority Plan</div>
+          <div class="pr-owner">Maverick · Content/Creative</div>
+        </div>
+        <span class="pr-badge b-done">Done ✓</span>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>Automated Ops Running Now</h3>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Prospect Stalker</div>
+          <div class="pr-owner">Iris — Weekdays 7AM EST</div>
+        </div>
+        <span class="pr-badge b-completing" style="background:rgba(16,185,129,0.12);color:#10b981">🟢 Live</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Cold Email Brain</div>
+          <div class="pr-owner">Vince + Otto — MWF 9AM EST</div>
+        </div>
+        <span class="pr-badge b-completing" style="background:rgba(16,185,129,0.12);color:#10b981">🟢 Live</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">War Room Brief</div>
+          <div class="pr-owner">Knox + Oracle + Forge — Mon 7AM</div>
+        </div>
+        <span class="pr-badge b-completing" style="background:rgba(16,185,129,0.12);color:#10b981">🟢 Live</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Upsell Whisperer</div>
+          <div class="pr-owner">Oracle — Fridays 8AM EST</div>
+        </div>
+        <span class="pr-badge b-completing" style="background:rgba(16,185,129,0.12);color:#10b981">🟢 Live</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Cipher Daily Skill Scout</div>
+          <div class="pr-owner">Cipher — Daily 8AM EST</div>
+        </div>
+        <span class="pr-badge b-completing" style="background:rgba(16,185,129,0.12);color:#10b981">🟢 Live</span>
+      </div>
+      <div class="project-row">
+        <div class="project-row-left">
+          <div class="pr-name">Weekly Security Audit</div>
+          <div class="pr-owner">Healthcheck — Mon 8AM EST</div>
+        </div>
+        <span class="pr-badge b-completing" style="background:rgba(16,185,129,0.12);color:#10b981">🟢 Live</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Squads ── -->
+  <div class="flow-section" style="margin-bottom:24px">
+    <h3>The Five Squads</h3>
+  </div>
+  <div class="squads-grid">
+    <div class="squad-card">
+      <div class="squad-dot" style="background:#ef4444"></div>
+      <div class="squad-name">Sales</div>
+      <div class="squad-members">Vince · Otto · Serpico</div>
+    </div>
+    <div class="squad-card">
+      <div class="squad-dot" style="background:#3b82f6"></div>
+      <div class="squad-name">Intelligence</div>
+      <div class="squad-members">Iris · Pierce · Oracle · Cipher · Sage</div>
+    </div>
+    <div class="squad-card">
+      <div class="squad-dot" style="background:#10b981"></div>
+      <div class="squad-name">Operations</div>
+      <div class="squad-members">Bo · Ada · Knox · Maya</div>
+    </div>
+    <div class="squad-card">
+      <div class="squad-dot" style="background:#8b5cf6"></div>
+      <div class="squad-name">Creative</div>
+      <div class="squad-members">Forge · Maverick · Quill · Scribe</div>
+    </div>
+    <div class="squad-card">
+      <div class="squad-dot" style="background:#f59e0b"></div>
+      <div class="squad-name">Client Success</div>
+      <div class="squad-members">Doc · Garrison</div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <div class="footer-left">Taptico Solutions &copy; 2026 &middot; All rights reserved &middot; Confidential</div>
+    <div class="footer-right">
+      <div class="footer-badge">Mission Control v1.0</div>
+      <div class="powered">Powered by The Slingshots</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
